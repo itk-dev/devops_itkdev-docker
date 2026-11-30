@@ -43,17 +43,6 @@ server {
         return 403;
     }
 
-    # Drupal builds a missing CSS or JS aggregate on each request. Send only
-    # file names with a valid hash (43 characters) to Drupal. Return 404 for
-    # other names, for example "css_x.css" in a cache-busting flood.
-    location ~ "^/sites/[^/]+/files/(css/css_[A-Za-z0-9_-]{43}\.css|js/js_[A-Za-z0-9_-]{43}\.js)$" {
-        try_files $uri /index.php?$query_string;
-    }
-
-    location ~ ^/sites/[^/]+/files/(css|js)/ {
-        try_files $uri =404;
-    }
-
     # Block access to scripts in site files directory
     location ~ ^/sites/[^/]+/files/.*\.php$ {
         deny all;
@@ -83,6 +72,19 @@ server {
     location ~* \.(engine|inc|install|make|module|profile|po|sh|.*sql|.tar|.gz|.bz2|theme|twig|tpl(\.php)?|xtmpl|yml)(~|\.sw[op]|\.bak|\.orig|\.save)?$|^(\.(?!well-known).*|Entries.*|Repository|Root|Tag|Template|composer\.(json|lock)|web\.config)$|^#.*#$|\.php(~|\.sw[op]|\.bak|\.orig|\.save)$ {
         deny all;
         return 404;
+    }
+
+    # Drupal builds a missing CSS or JS aggregate on each request. Send only
+    # file names with a valid hash (43 characters) to Drupal. Return 404 for
+    # other names, for example "css_x.css" in a cache-busting flood.
+    # Keep these rules after the deny rules above. Nginx uses the first regex
+    # location that matches.
+    location ~ "^/sites/[^/]+/files/(css/css_[A-Za-z0-9_-]{43}\.css|js/js_[A-Za-z0-9_-]{43}\.js)$" {
+        try_files $uri /index.php?$query_string;
+    }
+
+    location ~* /sites/[^/]+/files/(css|js)/ {
+        try_files $uri =404;
     }
 
     # Block web access to Drupal's maintenance scripts (update, install, cache
