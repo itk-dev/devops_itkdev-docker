@@ -6,6 +6,8 @@ Changelog", this file is a reverse-chronological list of merged pull requests.
 
 ## Open PR's
 
+- [PR-171](https://github.com/itk-dev/devops_itkdev-docker/pull/171) - 2026-12-08 -
+  Fix the `www` redirect replacement. `$${2:?}` gave "502 Bad Gateway".
 - [PR-168](https://github.com/itk-dev/devops_itkdev-docker/pull/168) - 2026-11-29 -
   Send only valid Drupal aggregate names to PHP.
 - [PR-135](https://github.com/itk-dev/devops_itkdev-docker/pull/135) - 2026-01-29 -
