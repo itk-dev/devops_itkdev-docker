@@ -12,6 +12,9 @@ Changelog", this file is a reverse-chronological list of merged pull requests.
   Fix typo.
 - [PR-168](https://github.com/itk-dev/devops_itkdev-docker/pull/168) - 2026-11-29 -
   Send only valid Drupal aggregate names to PHP.
+- [PR-164](https://github.com/itk-dev/devops_itkdev-docker/pull/164) - 2026-11-06 -
+  Set the timezone of the `mariadb` service in the templates to
+  `Europe/Copenhagen`, to match the servers
 - [PR-135](https://github.com/itk-dev/devops_itkdev-docker/pull/135) - 2026-01-29 -
   Add Podman support with dynamic machine detection
 - [PR-126](https://github.com/itk-dev/devops_itkdev-docker/pull/126) - 2026-01-05 -
